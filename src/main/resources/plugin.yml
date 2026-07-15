@@ -1,0 +1,65 @@
+name: MCRestartSuite
+main: com.danwoo.mcrestart.McRestartPlugin
+version: '${project.version}'
+api-version: '26.1'
+author: danwoo
+description: >
+  All-in-one restart scheduler, panel-safe shutdown, Discord <-> Minecraft bridge,
+  GitHub release watcher, maintenance mode, server monitor, backups and admin logging.
+folia-supported: false
+
+commands:
+  restart:
+    description: Schedule, reschedule or cancel a server restart.
+    usage: /<command> <seconds|cancel|reschedule <seconds>> [reason...]
+    permission: mcrestart.restart
+  announce:
+    description: Broadcast or schedule an announcement across Minecraft/Discord.
+    usage: /<command> <message...>|schedule <seconds> <message...>|cancel <id>
+    permission: mcrestart.announce
+  maintenance:
+    description: Toggle server maintenance mode.
+    usage: /<command> <on|off|status>
+    permission: mcrestart.maintenance
+  status:
+    description: Show live server status (TPS/RAM/CPU/players).
+    usage: /<command>
+    permission: mcrestart.status
+  github:
+    description: Show the latest known GitHub release/commits, or force a check.
+    usage: /<command> [check]
+    permission: mcrestart.github
+  mcrestart:
+    description: Admin/reload command for the MCRestartSuite plugin.
+    usage: /<command> <reload|backup>
+    permission: mcrestart.admin
+
+permissions:
+  mcrestart.restart:
+    description: Allows scheduling/cancelling restarts
+    default: op
+  mcrestart.announce:
+    description: Allows sending/scheduling announcements
+    default: op
+  mcrestart.maintenance:
+    description: Allows toggling maintenance mode
+    default: op
+  mcrestart.status:
+    description: Allows viewing live server status
+    default: op
+  mcrestart.github:
+    description: Allows querying GitHub update status
+    default: op
+  mcrestart.admin:
+    description: Allows reloading config and manual backups
+    default: op
+  mcrestart.*:
+    description: Grants all MCRestartSuite permissions
+    default: op
+    children:
+      mcrestart.restart: true
+      mcrestart.announce: true
+      mcrestart.maintenance: true
+      mcrestart.status: true
+      mcrestart.github: true
+      mcrestart.admin: true

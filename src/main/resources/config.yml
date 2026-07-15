@@ -1,0 +1,129 @@
+# =====================================================================
+#  MCRestartSuite - config.yml
+#  모든 값은 런타임에 다시 로드할 수 있습니다: /mcrestart reload
+# =====================================================================
+
+discord:
+  enabled: false
+  bot-token: "YOUR_BOT_TOKEN_HERE"
+  guild-id: "0"
+  # 채널 ID (Discord 개발자 모드 켠 뒤 채널 우클릭 > ID 복사)
+  channels:
+    announcements: "0"
+    admin-log: "0"
+    github: "0"
+    status: "0"
+    join-leave: "0"
+    server-lifecycle: "0"
+    monitor-alerts: "0"
+  presence:
+    online-text: "{online}/{max} players"
+    maintenance-text: "점검 중"
+  # 디스코드 채널에서 이 접두사로 시작하는 메시지를 명령어로 처리 (예: !status)
+  command-prefix: "!"
+  mirror-discord-announcements-to-minecraft: true
+  mirror-minecraft-announce-command-to-discord: true
+
+restart:
+  # 재시작 전 몇 초 시점에 공지할지 (초 단위)
+  warning-times: [1800, 900, 600, 300, 180, 60, 30, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+  # CHAT, ACTIONBAR, TITLE, DISCORD, ADMIN_LOG 중 선택
+  announce-targets: ["CHAT", "ACTIONBAR", "TITLE", "DISCORD", "ADMIN_LOG"]
+  default-reason: "정기 재시작"
+  backup-before-restart: true
+  # 매일 자동으로 재시작을 예약할 시각 (HH:mm, 서버 로컬 시간)
+  daily-times: ["04:00", "12:00", "20:00"]
+  daily-restart-reason: "예약된 자동 재시작"
+  daily-restart-seconds-before: 300
+  # 새 예약이 기존 예약을 덮어쓰기까지 최소 간격 (중복 예약 방지)
+  duplicate-guard-seconds: 5
+
+# 패널(Pterodactyl 등)에서 콘솔 "stop" 명령을 실행했을 때
+# 즉시 종료하지 않고 안전하게 카운트다운 후 종료하도록 가로챕니다.
+panel-restart-interception:
+  enabled: true
+  intercepted-commands: ["stop", "restart", "end"]
+  countdown-seconds: 300
+  reason: "패널 재시작 요청"
+
+maintenance:
+  motd: "&c점검 중입니다 - 잠시 후 다시 이용해주세요"
+  kick-message: "&c현재 서버 점검 중입니다. 잠시 후 다시 접속해주세요."
+  allow-op-bypass: true
+  # 서버 목록 아이콘으로 사용할 64x64 PNG (플러그인 데이터 폴더 기준 상대경로)
+  server-icon-path: "maintenance-icon.png"
+  tab-header: "&c=== 점검 중 ==="
+  tab-footer: "&7빠른 시일 내 정상화 하겠습니다"
+
+monitor:
+  enabled: true
+  check-interval-seconds: 30
+  tps-warning-threshold: 18.0
+  tps-critical-threshold: 15.0
+  ram-warning-percent: 85
+  cpu-warning-percent: 90
+  alert-cooldown-seconds: 300
+  # 위험 상태일 때 자동 최적화(청크당 아이템 엔티티 정리) 수행 여부
+  auto-optimize-on-critical: true
+  auto-optimize-max-items-per-chunk: 40
+
+backup:
+  enabled: true
+  folder: "backups"
+  # 서버 루트 기준 상대 경로. 폴더/파일 모두 지원.
+  include:
+    - "world"
+    - "world_nether"
+    - "world_the_end"
+    - "plugins"
+    - "config.yml"
+  max-kept-backups: 10
+
+# GitHub 저장소를 폴링하여 새 릴리즈/커밋을 감지합니다.
+github:
+  enabled: false
+  repo: "owner/repo"
+  # 선택 사항: rate limit 완화를 위한 GitHub Personal Access Token
+  api-token: ""
+  poll-interval-seconds: 300
+  watch-releases: true
+  watch-commits: true
+  branch: "main"
+
+update-check:
+  enabled: true
+  check-interval-seconds: 21600
+  check-paper: true
+  check-purpur: false
+  # 예: [{name: "MyPlugin", resource-id: 12345}]
+  spigot-plugins: []
+
+crash-recovery:
+  enabled: true
+  notify-on-recovery: true
+
+admin-log:
+  enabled: true
+  log-kicks: true
+  log-gamemode-changes: true
+  # 콘솔/플레이어 명령어 중 이 목록에 포함된 단어로 시작하면 관리자 로그로 전송
+  log-commands:
+    - "ban"
+    - "pardon"
+    - "kick"
+    - "op"
+    - "deop"
+    - "whitelist"
+    - "time"
+    - "gamemode"
+    - "mvdelete"
+    - "mv delete"
+
+player-activity:
+  enabled: true
+  announce-join-leave-discord: true
+
+update-checker-user-agent: "MCRestartSuite-Plugin"
+
+messages:
+  prefix: "&8[&bMCRestart&8] "
