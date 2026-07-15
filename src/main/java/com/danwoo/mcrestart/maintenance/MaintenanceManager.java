@@ -58,7 +58,12 @@ public class MaintenanceManager implements Listener {
     }
 
     public void loadIcon() {
-        File iconFile = new File(plugin.getDataFolder(), plugin.configs().maintenanceIconPath());
+        String path = plugin.configs().maintenanceIconPath();
+        File iconFile = new File(plugin.getDataFolder(), path);
+        if (!iconFile.exists() && path.equals("maintenance-icon.png") && plugin.getResource(path) != null) {
+            // Extract the bundled default icon so this works out of the box with no user artwork.
+            plugin.saveResource(path, false);
+        }
         if (!iconFile.exists()) {
             cachedIcon = null;
             return;

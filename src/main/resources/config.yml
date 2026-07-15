@@ -80,9 +80,11 @@ backup:
   max-kept-backups: 10
 
 # GitHub 저장소를 폴링하여 새 릴리즈/커밋을 감지합니다.
+# 기본값은 이 플러그인 자체의 저장소이므로 별도 설정 없이도 바로 동작합니다.
+# 다른 저장소를 감시하려면 "owner/repo" 형식으로 바꾸세요 (전체 URL 아님).
 github:
-  enabled: false
-  repo: "owner/repo"
+  enabled: true
+  repo: "3289david/mc-restart-plugin"
   # 선택 사항: rate limit 완화를 위한 GitHub Personal Access Token
   api-token: ""
   poll-interval-seconds: 300
