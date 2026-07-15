@@ -4,7 +4,7 @@
 # =====================================================================
 
 discord:
-  enabled: false
+  enabled: true
   bot-token: "YOUR_BOT_TOKEN_HERE"
   guild-id: "0"
   # 채널 ID (Discord 개발자 모드 켠 뒤 채널 우클릭 > ID 복사)
